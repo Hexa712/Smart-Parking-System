@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Parking System – Find, Book and Manage Parking Slots in Real Time" />
+  <meta name="keywords" content="smart parking, parking system, parking booking, parking management" />
+  <title>ParkSmart – Intelligent Parking Management System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <i class="fas fa-parking"></i>
+        <span>ParkSmart</span>
+      </div>
+      <div class="loader-spinner"></div>
+      <p class="loader-text">Initializing Smart Parking...</p>
+    </div>
+  </div>
+
+  <!-- ===== TOAST NOTIFICATIONS ===== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ===== SIDEBAR OVERLAY ===== -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-parking"></i>
+        <span>ParkSmart</span>
+      </div>
+      <button id="closeSidebar" class="sidebar-close" aria-label="Close sidebar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#home" class="sidebar-link active" data-page="home">
+        <i class="fas fa-home"></i><span>Home</span>
+      </a>
+      <a href="#about" class="sidebar-link" data-page="about">
+        <i class="fas fa-info-circle"></i><span>About</span>
+      </a>
+      <a href="#dashboard" class="sidebar-link" data-page="dashboard">
+        <i class="fas fa-tachometer-alt"></i><span>Dashboard</span>
+      </a>
+      <a href="#booking" class="sidebar-link" data-page="booking">
+        <i class="fas fa-calendar-check"></i><span>Book Slot</span>
+      </a>
+      <a href="#slots" class="sidebar-link" data-page="slots">
+        <i class="fas fa-th"></i><span>Available Slots</span>
+      </a>
+      <a href="#contact" class="sidebar-link" data-page="contact">
+        <i class="fas fa-envelope"></i><span>Contact</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="live-clock-sidebar">
+        <i class="fas fa-clock"></i>
+        <div>
+          <div id="sidebarTime" class="clock-time">00:00:00</div>
+          <div id="sidebarDate" class="clock-date">Mon, 01 Jan 2025</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <i class="fas fa-parking"></i>
+        <span>ParkSmart</span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#dashboard" class="nav-link" data-section="dashboard">Dashboard</a>
+        <a href="#booking" class="nav-link" data-section="booking">Book Slot</a>
+        <a href="#slots" class="nav-link" data-section="slots">Slots</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="live-clock-nav">
+          <i class="fas fa-clock"></i>
+          <div>
+            <span id="navTime" class="nav-time">00:00:00</span>
+            <span id="navDate" class="nav-date">Mon, 01 Jan</span>
+          </div>
+        </div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <button id="openSidebar" class="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="mainContent">
+
+    <!-- ========== HOME PAGE ========== -->
+    <section id="home" class="page active">
+
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-bg-animation">
+          <div class="floating-icon" style="--delay:0s;--x:10%;--y:20%"><i class="fas fa-car"></i></div>
+          <div class="floating-icon" style="--delay:1s;--x:80%;--y:15%"><i class="fas fa-parking"></i></div>
+          <div class="floating-icon" style="--delay:2s;--x:20%;--y:70%"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="floating-icon" style="--delay:3s;--x:70%;--y:75%"><i class="fas fa-mobile-alt"></i></div>
+          <div class="floating-icon" style="--delay:1.5s;--x:50%;--y:40%"><i class="fas fa-shield-alt"></i></div>
+          <div class="floating-icon" style="--delay:2.5s;--x:90%;--y:50%"><i class="fas fa-star"></i></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-bolt"></i>
+            <span>Smart Parking Revolution</span>
+          </div>
+          <h1 class="hero-title">
+            Find &amp; Book
+            <span class="typing-text" id="typingText"></span>
+            <br/>in Seconds
+          </h1>
+          <p class="hero-subtitle">
+            AI-powered smart parking management system that helps you find, reserve, and manage parking spots in real-time. Say goodbye to parking stress forever.
+          </p>
+          <div class="hero-actions">
+            <a href="#slots" class="btn btn-primary btn-ripple" onclick="navigateTo('slots')">
+              <i class="fas fa-search"></i> Find Parking
+            </a>
+            <a href="#booking" class="btn btn-outline btn-ripple" onclick="navigateTo('booking')">
+              <i class="fas fa-calendar-check"></i> Book Now
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-number" data-count="500">0</span><span>+</span>
+              <span class="hero-stat-label">Parking Slots</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-number" data-count="12000">0</span><span>+</span>
+              <span class="hero-stat-label">Happy Users</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-number" data-count="99">0</span><span>%</span>
+              <span class="hero-stat-label">Uptime</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="parking-visual">
+            <div class="pv-header">
+              <div class="pv-dot red"></div>
+              <div class="pv-dot yellow"></div>
+              <div class="pv-dot green"></div>
+              <span>ParkSmart Live View</span>
+            </div>
+            <div class="pv-grid">
+              <div class="pv-slot available" title="A1 - Available">A1</div>
+              <div class="pv-slot occupied" title="A2 - Occupied">A2</div>
+              <div class="pv-slot available" title="A3 - Available">A3</div>
+              <div class="pv-slot reserved" title="A4 - Reserved">A4</div>
+              <div class="pv-slot occupied" title="B1 - Occupied">B1</div>
+              <div class="pv-slot available" title="B2 - Available">B2</div>
+              <div class="pv-slot available" title="B3 - Available">B3</div>
+              <div class="pv-slot occupied" title="B4 - Occupied">B4</div>
+              <div class="pv-slot maintenance" title="C1 - Maintenance">C1</div>
+              <div class="pv-slot available" title="C2 - Available">C2</div>
+              <div class="pv-slot reserved" title="C3 - Reserved">C3</div>
+              <div class="pv-slot available" title="C4 - Available">C4</div>
+            </div>
+            <div class="pv-legend">
+              <span class="pv-leg available">Available</span>
+              <span class="pv-leg occupied">Occupied</span>
+              <span class="pv-leg reserved">Reserved</span>
+              <span class="pv-leg maintenance">Maintenance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Availability Section -->
+      <div class="section container" id="live-avail">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-circle-dot"></i> Live Updates</span>
+          <h2>Real-Time Parking Availability</h2>
+          <p>Monitor parking availability across all locations in real time</p>
+        </div>
+        <div class="avail-cards reveal">
+          <div class="avail-card glass available">
+            <div class="avail-icon"><i class="fas fa-check-circle"></i></div>
+            <h3 id="availCount">247</h3>
+            <p>Available Slots</p>
+            <div class="avail-progress"><div class="avail-bar" style="width:49%; background:var(--success)"></div></div>
+          </div>
+          <div class="avail-card glass occupied">
+            <div class="avail-icon"><i class="fas fa-times-circle"></i></div>
+            <h3 id="occupiedCount">198</h3>
+            <p>Occupied Slots</p>
+            <div class="avail-progress"><div class="avail-bar" style="width:40%; background:var(--danger)"></div></div>
+          </div>
+          <div class="avail-card glass reserved">
+            <div class="avail-icon"><i class="fas fa-clock"></i></div>
+            <h3 id="reservedCount">42</h3>
+            <p>Reserved Slots</p>
+            <div class="avail-progress"><div class="avail-bar" style="width:8%; background:var(--warning)"></div></div>
+          </div>
+          <div class="avail-card glass maintenance">
+            <div class="avail-icon"><i class="fas fa-tools"></i></div>
+            <h3 id="maintenanceCount">13</h3>
+            <p>Maintenance</p>
+            <div class="avail-progress"><div class="avail-bar" style="width:3%; background:var(--secondary)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Section -->
+      <div class="section bg-alt container" id="features">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-star"></i> Features</span>
+          <h2>Why Choose ParkSmart?</h2>
+          <p>Everything you need for seamless parking management</p>
+        </div>
+        <div class="features-grid reveal">
+          <div class="feature-card glass">
+            <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Real-Time Tracking</h3>
+            <p>Track parking slot availability in real time with live updates across all locations.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+            <h3>Mobile Friendly</h3>
+            <p>Book and manage your parking from any device - desktop, tablet or smartphone.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Secure Booking</h3>
+            <p>End-to-end encrypted booking process with instant confirmation and receipts.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon"><i class="fas fa-clock"></i></div>
+            <h3>24/7 Availability</h3>
+            <p>Book parking slots anytime, anywhere with our round-the-clock service.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+            <h3>Smart Analytics</h3>
+            <p>Advanced analytics dashboard providing insights into parking patterns and usage.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-icon"><i class="fas fa-bell"></i></div>
+            <h3>Smart Notifications</h3>
+            <p>Receive real-time alerts for booking confirmations, slot availability, and reminders.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="section container" id="how-it-works">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-cogs"></i> Process</span>
+          <h2>How It Works</h2>
+          <p>Get started in just 3 easy steps</p>
+        </div>
+        <div class="steps-container reveal">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon"><i class="fas fa-search"></i></div>
+            <h3>Find a Slot</h3>
+            <p>Browse available parking slots near your location using our interactive map and slot viewer.</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+            <h3>Book Instantly</h3>
+            <p>Select your preferred slot, enter your vehicle details, pick date and time and confirm your booking.</p>
+          </div>
+          <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon"><i class="fas fa-car"></i></div>
+            <h3>Park and Go</h3>
+            <p>Arrive at the parking facility, scan your QR code and drive straight to your reserved slot.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Section -->
+      <div class="section stats-section">
+        <div class="container">
+          <div class="stats-grid reveal">
+            <div class="stat-card">
+              <i class="fas fa-parking stat-icon"></i>
+              <div class="stat-count" data-count="500">0</div>
+              <div class="stat-suffix">+</div>
+              <div class="stat-label">Parking Slots</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-users stat-icon"></i>
+              <div class="stat-count" data-count="12000">0</div>
+              <div class="stat-suffix">+</div>
+              <div class="stat-label">Registered Users</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-building stat-icon"></i>
+              <div class="stat-count" data-count="35">0</div>
+              <div class="stat-suffix">+</div>
+              <div class="stat-label">Locations</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-star stat-icon"></i>
+              <div class="stat-count" data-count="98">0</div>
+              <div class="stat-suffix">%</div>
+              <div class="stat-label">Satisfaction Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="section container" id="testimonials">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-quote-left"></i> Reviews</span>
+          <h2>What Our Users Say</h2>
+          <p>Trusted by thousands of satisfied customers</p>
+        </div>
+        <div class="testimonial-slider reveal">
+          <div class="testimonial-track" id="testimonialTrack">
+            <div class="testimonial-card glass">
+              <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p>"ParkSmart completely changed how I park in the city. Finding a slot now takes seconds instead of minutes!"</p>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,#2563EB,#06B6D4)">JD</div>
+                <div><strong>James Doe</strong><span>Regular User</span></div>
+              </div>
+            </div>
+            <div class="testimonial-card glass">
+              <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p>"The real-time availability feature is a game changer. I never have to worry about finding parking anymore."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">SM</div>
+                <div><strong>Sarah Miller</strong><span>Business Owner</span></div>
+              </div>
+            </div>
+            <div class="testimonial-card glass">
+              <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+              <p>"Excellent service! The booking process is smooth and the notifications keep me updated at every step."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">AR</div>
+                <div><strong>Alex Rodriguez</strong><span>Daily Commuter</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-controls">
+            <button class="testimonial-btn" id="prevTestimonial"><i class="fas fa-chevron-left"></i></button>
+            <div class="testimonial-dots" id="testimonialDots">
+              <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <button class="testimonial-btn" id="nextTestimonial"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Plans -->
+      <div class="section bg-alt container" id="pricing">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-tag"></i> Pricing</span>
+          <h2>Transparent Pricing Plans</h2>
+          <p>Choose the plan that best fits your needs</p>
+        </div>
+        <div class="pricing-grid reveal">
+          <div class="pricing-card glass">
+            <div class="pricing-badge">Basic</div>
+            <div class="pricing-price">$0<span>/mo</span></div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> 5 Free Bookings/month</li>
+              <li><i class="fas fa-check"></i> Real-time availability</li>
+              <li><i class="fas fa-check"></i> Email notifications</li>
+              <li><i class="fas fa-times muted"></i> Priority slots</li>
+              <li><i class="fas fa-times muted"></i> Analytics</li>
+            </ul>
+            <button class="btn btn-outline btn-ripple">Get Started</button>
+          </div>
+          <div class="pricing-card glass featured">
+            <div class="pricing-badge popular">Pro</div>
+            <div class="popular-tag">Most Popular</div>
+            <div class="pricing-price">$9<span>/mo</span></div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> Unlimited Bookings</li>
+              <li><i class="fas fa-check"></i> Real-time availability</li>
+              <li><i class="fas fa-check"></i> SMS + Email alerts</li>
+              <li><i class="fas fa-check"></i> Priority slots</li>
+              <li><i class="fas fa-times muted"></i> Analytics</li>
+            </ul>
+            <button class="btn btn-primary btn-ripple">Choose Pro</button>
+          </div>
+          <div class="pricing-card glass">
+            <div class="pricing-badge enterprise">Enterprise</div>
+            <div class="pricing-price">$29<span>/mo</span></div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> Unlimited Bookings</li>
+              <li><i class="fas fa-check"></i> Real-time availability</li>
+              <li><i class="fas fa-check"></i> All notifications</li>
+              <li><i class="fas fa-check"></i> Priority slots</li>
+              <li><i class="fas fa-check"></i> Advanced Analytics</li>
+            </ul>
+            <button class="btn btn-outline btn-ripple">Contact Us</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="section container" id="faq">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-question-circle"></i> FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know about ParkSmart</p>
+        </div>
+        <div class="faq-container reveal">
+          <div class="faq-item">
+            <button class="faq-question">
+              How do I book a parking slot?<i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Simply navigate to the "Book Slot" section, select your preferred location, choose an available slot, enter your vehicle details, pick the date and time, and confirm your booking. You will receive a confirmation email instantly.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              Can I cancel my booking?<i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, you can cancel your booking up to 30 minutes before the scheduled time without any charges. Cancellations made after that may be subject to a cancellation fee.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              How does real-time availability work?<i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Our system uses IoT sensors installed in each parking bay that communicate with our servers in real-time. The system updates slot status every few seconds to ensure accuracy.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              What payment methods are accepted?<i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>We accept all major credit/debit cards, PayPal, Apple Pay, Google Pay, and bank transfers. All transactions are secured with SSL encryption.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              Is my vehicle safe in ParkSmart locations?<i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>All ParkSmart locations are equipped with 24/7 CCTV surveillance, security guards, and access control systems to ensure the safety of your vehicle at all times.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="section newsletter-section">
+        <div class="container">
+          <div class="newsletter-content reveal">
+            <div class="newsletter-text">
+              <h2>Stay Updated</h2>
+              <p>Subscribe to receive the latest parking deals, tips, and news</p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletter(event)">
+              <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+              <button type="submit" class="btn btn-primary btn-ripple">
+                <i class="fas fa-paper-plane"></i> Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Quick Section -->
+      <div class="section container" id="contact-quick">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-envelope"></i> Get In Touch</span>
+          <h2>Contact Us</h2>
+          <p>Have questions? We would love to hear from you</p>
+        </div>
+        <div class="contact-quick-grid reveal">
+          <div class="contact-info-card glass">
+            <i class="fas fa-phone"></i>
+            <h4>Phone</h4>
+            <p>+1 (555) 123-4567</p>
+          </div>
+          <div class="contact-info-card glass">
+            <i class="fas fa-envelope"></i>
+            <h4>Email</h4>
+            <p>support@parksmart.io</p>
+          </div>
+          <div class="contact-info-card glass">
+            <i class="fas fa-map-marker-alt"></i>
+            <h4>Address</h4>
+            <p>123 Smart Ave, Tech City, CA 94102</p>
+          </div>
+          <div class="contact-info-card glass">
+            <i class="fas fa-headset"></i>
+            <h4>Support</h4>
+            <p>24/7 Live Chat Available</p>
+          </div>
+        </div>
+        <div class="contact-btn-wrap reveal">
+          <button class="btn btn-primary btn-ripple" onclick="navigateTo('contact')">
+            <i class="fas fa-envelope"></i> Send a Message
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <div class="footer-logo"><i class="fas fa-parking"></i> ParkSmart</div>
+              <p>The most advanced smart parking management system. Find, book, and manage parking effortlessly.</p>
+              <div class="social-links">
+                <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+            </div>
+            <div class="footer-col">
+              <h4>Quick Links</h4>
+              <ul>
+                <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                <li><a href="#about" onclick="navigateTo('about')">About</a></li>
+                <li><a href="#dashboard" onclick="navigateTo('dashboard')">Dashboard</a></li>
+                <li><a href="#booking" onclick="navigateTo('booking')">Book Slot</a></li>
+                <li><a href="#slots" onclick="navigateTo('slots')">Available Slots</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Services</h4>
+              <ul>
+                <li><a href="#">Slot Reservation</a></li>
+                <li><a href="#">Monthly Passes</a></li>
+                <li><a href="#">Corporate Parking</a></li>
+                <li><a href="#">Event Parking</a></li>
+                <li><a href="#">VIP Parking</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Legal</h4>
+              <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+                <li><a href="#">Refund Policy</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>2025 ParkSmart. All rights reserved. Built with love for smarter cities.</p>
+          </div>
+        </div>
+      </footer>
+
+    </section>
+
+    <!-- ========== ABOUT PAGE ========== -->
+    <section id="about" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <h1 class="reveal">About ParkSmart</h1>
+          <p class="reveal">Revolutionizing urban parking with intelligent technology</p>
+          <div class="breadcrumb reveal">
+            <a href="#" onclick="navigateTo('home')">Home</a> / <span>About</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="about-intro reveal">
+          <div class="about-intro-text">
+            <span class="section-tag"><i class="fas fa-building"></i> Our Story</span>
+            <h2>Who We Are</h2>
+            <p>ParkSmart was founded in 2019 with a singular vision: to eliminate parking frustration from everyday life. Our team of passionate engineers and designers set out to build the most intuitive and powerful parking management platform available.</p>
+            <p>Today, we serve over 12,000 users across 35+ locations and continue to grow, backed by cutting-edge IoT technology and a relentless commitment to user satisfaction.</p>
+            <div class="about-badges">
+              <div class="about-badge"><i class="fas fa-award"></i> ISO Certified</div>
+              <div class="about-badge"><i class="fas fa-shield-alt"></i> Data Secure</div>
+              <div class="about-badge"><i class="fas fa-leaf"></i> Eco-Friendly</div>
+            </div>
+          </div>
+          <div class="about-intro-visual">
+            <div class="about-ring">
+              <div class="ring-stat">
+                <div class="ring-value">98%</div>
+                <div class="ring-label">Satisfaction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section bg-alt">
+        <div class="container">
+          <div class="mv-grid reveal">
+            <div class="mv-card glass">
+              <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+              <h3>Our Mission</h3>
+              <p>To leverage cutting-edge technology to make parking seamless, efficient, and stress-free for every driver in every city around the world.</p>
+            </div>
+            <div class="mv-card glass">
+              <div class="mv-icon"><i class="fas fa-eye"></i></div>
+              <h3>Our Vision</h3>
+              <p>A world where finding parking is as easy as breathing - a connected, smart urban ecosystem where every parking space is optimally utilized.</p>
+            </div>
+            <div class="mv-card glass">
+              <div class="mv-icon"><i class="fas fa-heart"></i></div>
+              <h3>Our Values</h3>
+              <p>Innovation, transparency, reliability, and user-centricity guide every decision we make and every feature we build at ParkSmart.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-users"></i> Our Team</span>
+          <h2>Meet the Team</h2>
+          <p>The brilliant minds powering ParkSmart</p>
+        </div>
+        <div class="team-grid reveal">
+          <div class="team-card glass">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#2563EB,#06B6D4)">JC</div>
+            <h3>John Carter</h3>
+            <p class="team-role">CEO and Co-Founder</p>
+            <p class="team-bio">10+ years in smart city infrastructure and IoT product development.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-card glass">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">EW</div>
+            <h3>Emma Watson</h3>
+            <p class="team-role">CTO and Co-Founder</p>
+            <p class="team-bio">Full-stack architect with expertise in real-time systems and cloud platforms.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="team-card glass">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">MK</div>
+            <h3>Marcus King</h3>
+            <p class="team-role">Head of Design</p>
+            <p class="team-bio">Award-winning UX designer passionate about intuitive and beautiful interfaces.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-dribbble"></i></a>
+              <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+          </div>
+          <div class="team-card glass">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#22C55E,#06B6D4)">LP</div>
+            <h3>Lisa Park</h3>
+            <p class="team-role">Head of Operations</p>
+            <p class="team-bio">Operations expert ensuring flawless parking experiences across all locations.</p>
+            <div class="team-socials">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section bg-alt container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fas fa-history"></i> Journey</span>
+          <h2>Our Timeline</h2>
+          <p>Key milestones in our journey</p>
+        </div>
+        <div class="timeline reveal">
+          <div class="timeline-item left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+              <span class="tl-year">2019</span>
+              <h4>Founded</h4>
+              <p>ParkSmart was founded with an initial seed funding of $500K and a team of 5.</p>
+            </div>
+          </div>
+          <div class="timeline-item right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+              <span class="tl-year">2020</span>
+              <h4>First Location</h4>
+              <p>Launched our first smart parking facility in downtown San Francisco with 50 slots.</p>
+            </div>
+          </div>
+          <div class="timeline-item left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+              <span class="tl-year">2021</span>
+              <h4>Series A Funding</h4>
+              <p>Secured $5M Series A funding and expanded to 10 locations across California.</p>
+            </div>
+          </div>
+          <div class="timeline-item right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+              <span class="tl-year">2022</span>
+              <h4>1000 Users Milestone</h4>
+              <p>Reached 1,000 registered users and launched our mobile-first platform.</p>
+            </div>
+          </div>
+          <div class="timeline-item left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+              <span class="tl-year">2023</span>
+              <h4>National Expansion</h4>
+              <p>Expanded to 35 locations nationwide with 500+ parking slots and 10,000+ users.</p>
+            </div>
+          </div>
+          <div class="timeline-item right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+              <span class="tl-year">2025</span>
+              <h4>AI Integration</h4>
+              <p>Launched AI-powered predictive parking and smart route optimization features.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========== DASHBOARD PAGE ========== -->
+    <section id="dashboard" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <h1 class="reveal">Parking Dashboard</h1>
+          <p class="reveal">Live overview of all parking operations</p>
+          <div class="breadcrumb reveal">
+            <a href="#" onclick="navigateTo('home')">Home</a> / <span>Dashboard</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="dash-stats reveal">
+          <div class="dash-stat-card glass">
+            <div class="dash-stat-icon" style="background:linear-gradient(135deg,#2563EB,#06B6D4)">
+              <i class="fas fa-parking"></i>
+            </div>
+            <div class="dash-stat-info">
+              <span class="dash-stat-label">Total Slots</span>
+              <span class="dash-stat-value" id="dashTotal">500</span>
+            </div>
+            <div class="dash-stat-trend up"><i class="fas fa-arrow-up"></i> 5%</div>
+          </div>
+          <div class="dash-stat-card glass">
+            <div class="dash-stat-icon" style="background:linear-gradient(135deg,#22C55E,#16A34A)">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="dash-stat-info">
+              <span class="dash-stat-label">Available</span>
+              <span class="dash-stat-value" id="dashAvail">247</span>
+            </div>
+            <div class="dash-stat-trend up"><i class="fas fa-arrow-up"></i> 2%</div>
+          </div>
+          <div class="dash-stat-card glass">
+            <div class="dash-stat-icon" style="background:linear-gradient(135deg,#EF4444,#DC2626)">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div class="dash-stat-info">
+              <span class="dash-stat-label">Occupied</span>
+              <span class="dash-stat-value" id="dashOccupied">198</span>
+            </div>
+            <div class="dash-stat-trend down"><i class="fas fa-arrow-down"></i> 3%</div>
+          </div>
+          <div class="dash-stat-card glass">
+            <div class="dash-stat-icon" style="background:linear-gradient(135deg,#F59E0B,#D97706)">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="dash-stat-info">
+              <span class="dash-stat-label">Reserved</span>
+              <span class="dash-stat-value" id="dashReserved">42</span>
+            </div>
+            <div class="dash-stat-trend up"><i class="fas fa-arrow-up"></i> 1%</div>
+          </div>
+        </div>
+
+        <div class="dash-section reveal">
+          <h3 class="dash-section-title">Zone Occupancy</h3>
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-label"><span>Zone A - Ground Floor</span><span id="zoneA">78%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:78%; background:var(--danger)"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Zone B - First Floor</span><span id="zoneB">45%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:45%; background:var(--warning)"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Zone C - Second Floor</span><span id="zoneC">23%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:23%; background:var(--success)"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Zone D - Rooftop</span><span id="zoneD">60%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:60%; background:var(--warning)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-two-col reveal">
+          <div class="dash-chart-card glass">
+            <h3>Weekly Bookings</h3>
+            <div class="bar-chart" id="barChart">
+              <div class="bar-group"><div class="bar" style="--h:60%"><span class="bar-val">120</span></div><span class="bar-label">Mon</span></div>
+              <div class="bar-group"><div class="bar" style="--h:80%"><span class="bar-val">160</span></div><span class="bar-label">Tue</span></div>
+              <div class="bar-group"><div class="bar" style="--h:50%"><span class="bar-val">100</span></div><span class="bar-label">Wed</span></div>
+              <div class="bar-group"><div class="bar" style="--h:95%"><span class="bar-val">190</span></div><span class="bar-label">Thu</span></div>
+              <div class="bar-group"><div class="bar" style="--h:75%"><span class="bar-val">150</span></div><span class="bar-label">Fri</span></div>
+              <div class="bar-group"><div class="bar" style="--h:90%"><span class="bar-val">180</span></div><span class="bar-label">Sat</span></div>
+              <div class="bar-group"><div class="bar" style="--h:40%"><span class="bar-val">80</span></div><span class="bar-label">Sun</span></div>
+            </div>
+          </div>
+
+          <div class="dash-chart-card glass">
+            <h3>Slot Distribution</h3>
+            <div class="donut-chart-wrap">
+              <svg class="donut-chart" viewBox="0 0 120 120">
+                <circle class="donut-ring" cx="60" cy="60" r="50" fill="none" stroke-width="18"/>
+                <circle class="donut-seg available-seg" cx="60" cy="60" r="50" fill="none" stroke-width="18" stroke-dasharray="157 157" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                <circle class="donut-seg occupied-seg" cx="60" cy="60" r="50" fill="none" stroke-width="18" stroke-dasharray="126 188" stroke-dashoffset="-157" transform="rotate(-90 60 60)"/>
+                <circle class="donut-seg reserved-seg" cx="60" cy="60" r="50" fill="none" stroke-width="18" stroke-dasharray="27 287" stroke-dashoffset="-283" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="donut-label">500<br/><small>Total</small></div>
+            </div>
+            <div class="donut-legend">
+              <span class="dl-item avail">Available 49%</span>
+              <span class="dl-item occup">Occupied 40%</span>
+              <span class="dl-item res">Reserved 8%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-section reveal">
+          <h3 class="dash-section-title">Recent Bookings</h3>
+          <div class="table-wrap glass">
+            <table class="bookings-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Vehicle</th>
+                  <th>Slot</th>
+                  <th>Zone</th>
+                  <th>Date and Time</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentBookingsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dash-section reveal">
+          <h3 class="dash-section-title">System Notifications</h3>
+          <div class="notif-list" id="notifList">
+            <div class="notif-item success">
+              <i class="fas fa-check-circle"></i>
+              <div><strong>Slot A3 booked</strong><p>Vehicle KA01AB1234 has booked slot A3 - Zone A</p></div>
+              <span class="notif-time">2 min ago</span>
+            </div>
+            <div class="notif-item warning">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div><strong>Zone B near capacity</strong><p>Zone B is at 85% capacity. Consider opening Zone C overflow.</p></div>
+              <span class="notif-time">15 min ago</span>
+            </div>
+            <div class="notif-item info">
+              <i class="fas fa-info-circle"></i>
+              <div><strong>Maintenance scheduled</strong><p>Slot C1 will be under maintenance from 10 PM to 6 AM.</p></div>
+              <span class="notif-time">1 hr ago</span>
+            </div>
+            <div class="notif-item danger">
+              <i class="fas fa-times-circle"></i>
+              <div><strong>Booking cancelled</strong><p>Booking #BK2458 was cancelled by the user.</p></div>
+              <span class="notif-time">2 hr ago</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== BOOKING PAGE ========== -->
+    <section id="booking" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <h1 class="reveal">Book a Parking Slot</h1>
+          <p class="reveal">Reserve your parking slot in under 60 seconds</p>
+          <div class="breadcrumb reveal">
+            <a href="#" onclick="navigateTo('home')">Home</a> / <span>Book Slot</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="booking-layout">
+          <div class="booking-form-wrap reveal">
+            <div class="booking-form-card glass">
+              <div class="booking-form-header">
+                <i class="fas fa-calendar-check"></i>
+                <h2>Booking Details</h2>
+              </div>
+              <form id="bookingForm" onsubmit="handleBooking(event)">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="vehicleNumber">Vehicle Number *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-car input-icon"></i>
+                      <input type="text" id="vehicleNumber" name="vehicleNumber" placeholder="e.g. KA01AB1234" required />
+                    </div>
+                    <span class="form-error" id="vehicleError"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="vehicleType">Vehicle Type *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-bus input-icon"></i>
+                      <select id="vehicleType" name="vehicleType" required>
+                        <option value="">-- Select Type --</option>
+                        <option value="car">Car</option>
+                        <option value="bike">Bike / Motorcycle</option>
+                        <option value="truck">Truck / SUV</option>
+                        <option value="ev">Electric Vehicle</option>
+                      </select>
+                    </div>
+                    <span class="form-error" id="typeError"></span>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="ownerName">Owner Name *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-user input-icon"></i>
+                      <input type="text" id="ownerName" name="ownerName" placeholder="Full Name" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="ownerPhone">Phone Number *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-phone input-icon"></i>
+                      <input type="tel" id="ownerPhone" name="ownerPhone" placeholder="+1 (555) 000-0000" required />
+                    </div>
+                    <span class="form-error" id="phoneError"></span>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="parkingLocation">Parking Location *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-map-marker-alt input-icon"></i>
+                      <select id="parkingLocation" name="parkingLocation" required>
+                        <option value="">-- Select Location --</option>
+                        <option value="downtown">Downtown Plaza</option>
+                        <option value="airport">Airport Terminal</option>
+                        <option value="mall">City Mall</option>
+                        <option value="stadium">Sports Stadium</option>
+                        <option value="hospital">City Hospital</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="slotSelect">Parking Slot *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-th input-icon"></i>
+                      <select id="slotSelect" name="slotSelect" required>
+                        <option value="">-- Select Slot --</option>
+                        <option value="A1">Slot A1 - Zone A</option>
+                        <option value="A2">Slot A2 - Zone A</option>
+                        <option value="B2">Slot B2 - Zone B</option>
+                        <option value="B3">Slot B3 - Zone B</option>
+                        <option value="C2">Slot C2 - Zone C</option>
+                        <option value="C4">Slot C4 - Zone C</option>
+                        <option value="D1">Slot D1 - Zone D</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="startDate">Start Date and Time *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-calendar input-icon"></i>
+                      <input type="datetime-local" id="startDate" name="startDate" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="endDate">End Date and Time *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-calendar-times input-icon"></i>
+                      <input type="datetime-local" id="endDate" name="endDate" required />
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="specialReq">Special Requirements</label>
+                  <div class="input-wrap">
+                    <i class="fas fa-comment-dots input-icon"></i>
+                    <textarea id="specialReq" name="specialReq" placeholder="Any special requirements (e.g. wheelchair accessible, EV charger needed...)" rows="3"></textarea>
+                  </div>
+                </div>
+
+                <div class="price-calculator glass" id="priceCalc">
+                  <h4><i class="fas fa-calculator"></i> Price Estimate</h4>
+                  <div class="price-breakdown">
+                    <div class="price-row"><span>Duration</span><span id="calcDuration">0 hours</span></div>
+                    <div class="price-row"><span>Rate</span><span id="calcRate">$2.00/hr</span></div>
+                    <div class="price-row"><span>Service Fee</span><span>$1.00</span></div>
+                    <div class="price-row total"><span>Total</span><span id="calcTotal">$1.00</span></div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-ripple btn-full">
+                  <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="booking-sidebar reveal">
+            <div class="booking-info-card glass">
+              <h4><i class="fas fa-info-circle"></i> Booking Information</h4>
+              <ul class="booking-info-list">
+                <li><i class="fas fa-clock"></i> Slots can be booked up to 7 days in advance</li>
+                <li><i class="fas fa-undo"></i> Free cancellation up to 30 minutes before</li>
+                <li><i class="fas fa-shield-alt"></i> Secure payment processing</li>
+                <li><i class="fas fa-bell"></i> Instant confirmation via email and SMS</li>
+                <li><i class="fas fa-qrcode"></i> QR code entry at facility</li>
+              </ul>
+            </div>
+            <div class="booking-info-card glass">
+              <h4><i class="fas fa-map-marker-alt"></i> Rate Card</h4>
+              <table class="rate-table">
+                <tr><td>Car</td><td>$2.00/hr</td></tr>
+                <tr><td>Bike</td><td>$0.50/hr</td></tr>
+                <tr><td>Truck/SUV</td><td>$3.00/hr</td></tr>
+                <tr><td>Electric Vehicle</td><td>$2.50/hr</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bookingModal" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-box glass">
+          <div class="modal-icon success-icon pulse">
+            <i class="fas fa-check"></i>
+          </div>
+          <h2>Booking Confirmed!</h2>
+          <p>Your parking slot has been successfully reserved.</p>
+          <div class="modal-details" id="modalDetails"></div>
+          <div class="modal-qr">
+            <div class="qr-placeholder">
+              <div class="qr-grid" id="qrGrid"></div>
+            </div>
+            <p class="qr-note">Scan QR code at the facility entrance</p>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-primary btn-ripple" onclick="closeModal()">
+              <i class="fas fa-check"></i> Done
+            </button>
+            <button class="btn btn-outline btn-ripple" onclick="navigateTo('dashboard')">
+              <i class="fas fa-tachometer-alt"></i> View Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========== AVAILABLE SLOTS PAGE ========== -->
+    <section id="slots" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <h1 class="reveal">Available Parking Slots</h1>
+          <p class="reveal">Browse and select from all parking slots in real-time</p>
+          <div class="breadcrumb reveal">
+            <a href="#" onclick="navigateTo('home')">Home</a> / <span>Slots</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="slots-controls reveal">
+          <div class="slots-search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="slotSearch" placeholder="Search slot (e.g. A1, B3...)" oninput="filterSlots()" />
+          </div>
+          <div class="slots-filters">
+            <button class="filter-btn active btn-ripple" data-filter="all" onclick="filterByStatus('all', this)">All</button>
+            <button class="filter-btn btn-ripple" data-filter="available" onclick="filterByStatus('available', this)">Available</button>
+            <button class="filter-btn btn-ripple" data-filter="occupied" onclick="filterByStatus('occupied', this)">Occupied</button>
+            <button class="filter-btn btn-ripple" data-filter="reserved" onclick="filterByStatus('reserved', this)">Reserved</button>
+            <button class="filter-btn btn-ripple" data-filter="maintenance" onclick="filterByStatus('maintenance', this)">Maintenance</button>
+          </div>
+          <select id="zoneFilter" class="zone-select" onchange="filterSlots()">
+            <option value="all">All Zones</option>
+            <option value="A">Zone A</option>
+            <option value="B">Zone B</option>
+            <option value="C">Zone C</option>
+            <option value="D">Zone D</option>
+          </select>
+        </div>
+
+        <div class="slots-legend reveal">
+          <span class="legend-item"><span class="legend-dot available"></span>Available</span>
+          <span class="legend-item"><span class="legend-dot occupied"></span>Occupied</span>
+          <span class="legend-item"><span class="legend-dot reserved"></span>Reserved</span>
+          <span class="legend-item"><span class="legend-dot maintenance"></span>Maintenance</span>
+        </div>
+
+        <div class="slots-grid reveal" id="slotsGrid"></div>
+
+        <div class="slot-info-panel glass" id="slotInfoPanel" style="display:none">
+          <button class="slot-panel-close" onclick="closeSlotPanel()"><i class="fas fa-times"></i></button>
+          <div class="slot-panel-content" id="slotPanelContent"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== CONTACT PAGE ========== -->
+    <section id="contact" class="page">
+      <div class="page-hero">
+        <div class="container">
+          <h1 class="reveal">Contact Us</h1>
+          <p class="reveal">Get in touch with the ParkSmart team</p>
+          <div class="breadcrumb reveal">
+            <a href="#" onclick="navigateTo('home')">Home</a> / <span>Contact</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="contact-layout">
+          <div class="contact-form-wrap reveal">
+            <div class="contact-form-card glass">
+              <h2><i class="fas fa-envelope"></i> Send Us a Message</h2>
+              <form id="contactForm" onsubmit="handleContact(event)">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="contactName">Full Name *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-user input-icon"></i>
+                      <input type="text" id="contactName" placeholder="Your Name" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="contactEmail">Email Address *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-envelope input-icon"></i>
+                      <input type="email" id="contactEmail" placeholder="you@example.com" required />
+                    </div>
+                    <span class="form-error" id="contactEmailError"></span>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="contactPhone">Phone Number</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-phone input-icon"></i>
+                      <input type="tel" id="contactPhone" placeholder="+1 (555) 000-0000" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="contactSubject">Subject *</label>
+                    <div class="input-wrap">
+                      <i class="fas fa-tag input-icon"></i>
+                      <select id="contactSubject" required>
+                        <option value="">-- Select Subject --</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="booking">Booking Issue</option>
+                        <option value="billing">Billing and Payment</option>
+                        <option value="technical">Technical Support</option>
+                        <option value="feedback">Feedback</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="contactMessage">Message *</label>
+                  <div class="input-wrap">
+                    <i class="fas fa-comment-dots input-icon"></i>
+                    <textarea id="contactMessage" placeholder="Write your message here..." rows="5" required></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-ripple btn-full">
+                  <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="contact-info-wrap reveal">
+            <div class="contact-detail-cards">
+              <div class="contact-detail-card glass">
+                <div class="cdcard-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <h4>Head Office</h4>
+                  <p>123 Smart Avenue, Suite 400<br/>San Francisco, CA 94102</p>
+                </div>
+              </div>
+              <div class="contact-detail-card glass">
+                <div class="cdcard-icon"><i class="fas fa-phone"></i></div>
+                <div>
+                  <h4>Call Us</h4>
+                  <p>+1 (555) 123-4567<br/>Mon to Fri: 9 AM to 6 PM PST</p>
+                </div>
+              </div>
+              <div class="contact-detail-card glass">
+                <div class="cdcard-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <h4>Email Us</h4>
+                  <p>support@parksmart.io<br/>Response within 24 hours</p>
+                </div>
+              </div>
+              <div class="contact-detail-card glass">
+                <div class="cdcard-icon"><i class="fas fa-headset"></i></div>
+                <div>
+                  <h4>Live Chat</h4>
+                  <p>24/7 Support Available<br/>Average response: 2 min</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-placeholder glass">
+              <div class="map-inner">
+                <div class="map-pin pulse"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="map-grid">
+                  <div class="map-road h" style="top:30%"></div>
+                  <div class="map-road h" style="top:60%"></div>
+                  <div class="map-road v" style="left:25%"></div>
+                  <div class="map-road v" style="left:55%"></div>
+                  <div class="map-road v" style="left:80%"></div>
+                </div>
+                <p class="map-label"><i class="fas fa-map-marker-alt"></i> 123 Smart Avenue, San Francisco</p>
+              </div>
+            </div>
+
+            <div class="contact-social glass">
+              <h4>Follow Us</h4>
+              <div class="contact-social-links">
+                <a href="#" class="social-link-lg" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link-lg" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link-lg" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link-lg" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link-lg" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div id="loginModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box glass">
+      <button class="modal-close" onclick="closeLoginModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+        <button class="modal-tab" id="registerTab" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <h3>Welcome Back</h3>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" placeholder="password" required />
+            <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-ripple btn-full">Login</button>
+        <p class="form-footer">Do not have an account? <a href="#" onclick="switchTab('register')">Sign up</a></p>
+      </form>
+
+      <form id="registerForm" onsubmit="handleRegister(event)" style="display:none">
+        <h3>Create Account</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <div class="input-wrap">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="regFirst" placeholder="First Name" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <div class="input-wrap">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="regLast" placeholder="Last Name" required />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="regEmail" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <div class="input-wrap">
+            <i class="fas fa-phone input-icon"></i>
+            <input type="tel" id="regPhone" placeholder="+1 (555) 000-0000" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="regPassword" placeholder="password" required />
+            <button type="button" class="pw-toggle" onclick="togglePw('regPassword', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-ripple btn-full">Create Account</button>
+        <p class="form-footer">Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
